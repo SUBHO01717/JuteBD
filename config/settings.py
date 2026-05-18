@@ -10,9 +10,9 @@ try:
 except ImportError:
     pass
 
-SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-your-secret-key-change-in-production')
-DEBUG = os.environ.get('DEBUG', 'True') == 'True'
-ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+SECRET_KEY = '$7f_g=2s@o3xd!bno_zhqhpu4gpduxgw5-h8l#84737dqcyn%8'
+DEBUG = False
+ALLOWED_HOSTS = ['allan01941.pythonanywhere.com', 'localhost', '127.0.0.1']
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -108,10 +108,26 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 SITE_ID = 1
 
-# Email (development)
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+# Security Settings for Production
+SECURE_SSL_REDIRECT = False  # Set to True if using HTTPS
+SECURE_HSTS_SECONDS = 31536000  # 1 year
+SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+SECURE_HSTS_PRELOAD = True
+SESSION_COOKIE_SECURE = False  # Set to True with HTTPS
+CSRF_COOKIE_SECURE = False  # Set to True with HTTPS
+X_FRAME_OPTIONS = 'DENY'
+
+# Email Configuration for Production
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'  # Or your email provider
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'your-email@gmail.com'  # Change this
+EMAIL_HOST_PASSWORD = 'your-app-password'  # Use App Password, not regular password
 ADMIN_EMAIL = 'admin@ecoexportbd.com'
 DEFAULT_FROM_EMAIL = 'info@ecoexportbd.com'
-BASE_URL = 'http://localhost:8000'
+
+# Production Domain
+BASE_URL = 'https://allan01941.pythonanywhere.com'
 
 ROBOTS_USE_SITEMAP = True

@@ -1,8 +1,11 @@
-# PythonAnywhere Deployment - Simple Guide
+# PythonAnywhere Deployment - Production Setup
 
-## Before You Start
-- Have your GitHub username/password or use SSH key
-- Your domain: `allan01941.pythonanywhere.com`
+## Step 0: Generate Secret Key (Do This First - Keep It Safe!)
+Run this command locally to generate a secure secret key:
+```bash
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
+Copy the output and **save it safely** - you'll need it for Step 2.
 
 ---
 
@@ -16,27 +19,36 @@ git clone https://github.com/your-username/JuteBD.git
 cd JuteBD
 ```
 
-## Step 2: Setup & Install Dependencies
+## Step 2: Update Django Settings (BEFORE anything else)
+Edit `config/settings.py`:
+```python
+DEBUG = False
+SECRET_KEY = 'paste-your-generated-key-here'
+ALLOWED_HOSTS = ['allan01941.pythonanywhere.com']
+```
+Then commit and push:
+```bash
+git add config/settings.py
+git commit -m "production settings"
+git push
+```
+
+## Step 3: Setup Environment & Install
 ```bash
 mkvirtualenv --python=/usr/bin/python3.10 myenv
 source myenv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Step 3: Prepare Django
+## Step 4: Run Django Setup
 ```bash
-# Collect static files
-python manage.py collectstatic --noinput
-
-# Run migrations
 python manage.py migrate
-
-# Create admin user
+python manage.py collectstatic --noinput
 python manage.py createsuperuser
 ```
 
-## Step 4: Create Web App
-1. Go to **Web** tab in PythonAnywhere
+## Step 5: Create Web App in PythonAnywhere
+1. Go to **Web** tab
 2. Click **Add a new web app**
 3. Select **Manual configuration** → **Python 3.10**
 4. Edit the WSGI file (replace everything):
@@ -48,31 +60,25 @@ if path not in sys.path:
     sys.path.append(path)
 
 os.environ['DJANGO_SETTINGS_MODULE'] = 'config.settings'
-os.environ['SECRET_KEY'] = 'your-secret-key-from-settings'
-
 from django.core.wsgi import get_wsgi_application
 application = get_wsgi_application()
 ```
-**Note:** Replace `'your-secret-key-from-settings'` with the actual SECRET_KEY from your `config/settings.py`
 
-## Step 5: Configure Static Files
-In **Web** tab, find "Static files" section:
+## Step 6: Configure Static Files
+In **Web** tab → Static files:
 - URL: `/static/`
 - Directory: `/home/allan01941/JuteBD/staticfiles`
 
-## Step 6: Update Django Settings
-In `config/settings.py`, change:
-```python
-DEBUG = False
-ALLOWED_HOSTS = ['allan01941.pythonanywhere.com']
-```
-
-## Step 7: Reload
-Click **Reload** button in Web tab. Your site is live at `allan01941.pythonanywhere.com`
+## Step 7: Reload & Go Live
+Click **Reload** button. Your site is live at `allan01941.pythonanywhere.com`
 
 ---
 
-## Troubleshooting
-- **Static files not showing?** Run `python manage.py collectstatic --noinput` again
-- **404 errors?** Check `ALLOWED_HOSTS` includes your domain
-- **Database errors?** Ensure `db.sqlite3` exists and migrations ran
+## Security Checklist
+✓ DEBUG = False in settings.py  
+✓ SECRET_KEY is secret (not in version control)  
+✓ ALLOWED_HOSTS set to your domain  
+✓ Static files configured  
+✓ Database migrations run  
+
+**Never commit your secret key to Git!**
