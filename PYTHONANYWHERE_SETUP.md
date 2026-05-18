@@ -48,9 +48,12 @@ if path not in sys.path:
     sys.path.append(path)
 
 os.environ['DJANGO_SETTINGS_MODULE'] = 'config.settings'
+os.environ['SECRET_KEY'] = 'your-secret-key-from-settings'
+
 from django.core.wsgi import get_wsgi_application
 application = get_wsgi_application()
 ```
+**Note:** Replace `'your-secret-key-from-settings'` with the actual SECRET_KEY from your `config/settings.py`
 
 ## Step 5: Configure Static Files
 In **Web** tab, find "Static files" section:
