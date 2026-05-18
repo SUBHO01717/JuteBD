@@ -1,0 +1,208 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ category.name }} | EcoExport Bangladesh{% endblock %}
+{% block meta_description %}{{ category.description|striptags|truncatewords:25 }}{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <div class="container">
+    <ol class="breadcrumb-list">
+      <li><a href="/">Home</a><span class="breadcrumb-sep">›</span></li>
+      <li><a href="/products/">Products</a><span class="breadcrumb-sep">›</span></li>
+      <li>{{ category.name }}</li>
+    </ol>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<!-- Category header -->
+<div style="background:var(--sand);padding:3.5rem 0 0;border-bottom:1px solid var(--sand-d);overflow:hidden;">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:end;">
+      <div style="padding-bottom:3rem;">
+        <div class="section-label">Category</div>
+        <h1 style="color:var(--forest);margin-bottom:.75rem;">{{ category.name }}</h1>
+        {% if category.description %}
+        <div style="max-width:580px;color:var(--ink-m);font-size:.975rem;line-height:1.75;">
+          {{ category.description|safe|truncatewords:40 }}
+        </div>
+        {% endif %}
+        <div style="margin-top:1.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+          <span style="font-size:.82rem;color:var(--ink-l);">
+            <strong style="color:var(--forest);">{{ products.count }}</strong> product{{ products.count|pluralize }} in this category
+          </span>
+          {% if category.subcategories.exists %}
+          <span style="color:var(--sand-dd);">·</span>
+          <span style="font-size:.82rem;color:var(--ink-l);">
+            {{ category.subcategories.count }} subcategor{{ category.subcategories.count|pluralize:"y,ies" }}
+          </span>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Category image or SVG illustration -->
+      <div style="align-self:flex-end;">
+        {% if category.image %}
+          <img src="{{ category.image.url }}" alt="{{ category.name }}"
+               style="width:220px;height:180px;object-fit:cover;border-radius:var(--r-xl) var(--r-xl) 0 0;display:block;">
+        {% else %}
+          <svg width="200" height="160" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"
+               style="display:block;">
+            <!-- woven base -->
+            <rect width="200" height="160" fill="#EDE5D8" rx="16 16 0 0"/>
+            <g fill="#C17F47" opacity=".3">
+              <rect x="0"  y="20" width="200" height="8" rx="3"/>
+              <rect x="0"  y="48" width="200" height="8" rx="3"/>
+              <rect x="0"  y="76" width="200" height="8" rx="3"/>
+              <rect x="0"  y="104"width="200" height="8" rx="3"/>
+              <rect x="0"  y="132"width="200" height="8" rx="3"/>
+            </g>
+            <g fill="#8B5A2B" opacity=".3">
+              <rect x="20"  y="0" width="8" height="160" rx="3"/>
+              <rect x="48"  y="0" width="8" height="160" rx="3"/>
+              <rect x="76"  y="0" width="8" height="160" rx="3"/>
+              <rect x="104" y="0" width="8" height="160" rx="3"/>
+              <rect x="132" y="0" width="8" height="160" rx="3"/>
+              <rect x="160" y="0" width="8" height="160" rx="3"/>
+            </g>
+            <!-- tag label -->
+            <rect x="50" y="52" width="100" height="56" rx="8" fill="#2A4A3E" opacity=".85"/>
+            <text x="100" y="82" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#E8C99A" font-weight="400">{{ category.name|truncatechars:14 }}</text>
+            <line x1="100" y1="88" x2="100" y2="108" stroke="#C17F47" stroke-width="1.5"/>
+            <circle cx="100" cy="110" r="4" fill="#C17F47"/>
+          </svg>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Subcategories nav strip (if any) -->
+{% if category.subcategories.exists %}
+<div style="background:#fff;border-bottom:1px solid var(--sand-d);">
+  <div class="container">
+    <div style="display:flex;gap:.5rem;padding:.85rem 0;overflow-x:auto;white-space:nowrap;align-items:center;">
+      <span style="font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-l);margin-right:.5rem;flex-shrink:0;">Filter:</span>
+      <a href="{{ category.get_absolute_url }}"
+         class="badge {% if not active_subcategory %}badge-eco{% else %}badge-export{% endif %}"
+         style="padding:.4rem .9rem;font-size:.75rem;cursor:pointer;transition:all .2s;flex-shrink:0;">All</a>
+      {% for sub in category.subcategories.all %}
+      <a href="{{ sub.get_absolute_url }}"
+         class="badge {% if active_subcategory.slug == sub.slug %}badge-eco{% else %}badge-export{% endif %}"
+         style="padding:.4rem .9rem;font-size:.75rem;cursor:pointer;transition:all .2s;flex-shrink:0;">{{ sub.name }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- Products grid -->
+<section class="section">
+  <div class="container">
+
+    {% if products %}
+    <div class="grid-4">
+      {% for product in products %}
+      <div class="product-card fade-up">
+        <a href="{{ product.get_absolute_url }}">
+          {% if product.main_image %}
+            <img src="{{ product.main_image.url }}" alt="{{ product.name }}" class="product-thumb" loading="lazy">
+          {% else %}
+            <div class="product-thumb-placeholder">
+              <svg width="72" height="72" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="18" y="28" width="44" height="38" rx="5" stroke="#C17F47" stroke-width="1.8"/>
+                <path d="M26 28 C26 19 54 19 54 28" stroke="#C17F47" stroke-width="1.8" fill="none"/>
+                <line x1="18" y1="42" x2="62" y2="42" stroke="#C17F47" stroke-width="1" stroke-dasharray="4 3"/>
+                <line x1="18" y1="54" x2="62" y2="54" stroke="#C17F47" stroke-width="1" stroke-dasharray="4 3"/>
+                <line x1="31" y1="28" x2="31" y2="66" stroke="#C17F47" stroke-width="1" stroke-dasharray="4 3"/>
+                <line x1="49" y1="28" x2="49" y2="66" stroke="#C17F47" stroke-width="1" stroke-dasharray="4 3"/>
+              </svg>
+            </div>
+          {% endif %}
+          <div class="product-body">
+            {% if product.subcategory %}
+            <div class="product-tag">{{ product.subcategory.name }}</div>
+            {% else %}
+            <div class="product-tag">{{ category.name }}</div>
+            {% endif %}
+            <div class="product-name">{{ product.name }}</div>
+            <p class="product-desc">{{ product.short_description|truncatewords:14 }}</p>
+            <div class="product-meta">
+              <span class="product-moq">MOQ: <strong>{{ product.moq }}</strong></span>
+              <span class="product-link">Details →</span>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if is_paginated %}
+    <div style="display:flex;justify-content:center;gap:.5rem;margin-top:3rem;">
+      {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}" class="btn btn-outline" style="padding:.6rem 1.25rem;font-size:.8rem;">← Prev</a>
+      {% endif %}
+      <span style="display:flex;align-items:center;font-size:.875rem;color:var(--ink-l);padding:0 1rem;">
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+      </span>
+      {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}" class="btn btn-outline" style="padding:.6rem 1.25rem;font-size:.8rem;">Next →</a>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% else %}
+    <!-- Empty state -->
+    <div style="text-align:center;padding:5rem 0;">
+      <div style="width:64px;height:64px;border-radius:50%;background:var(--sand);margin:0 auto 1.5rem;display:flex;align-items:center;justify-content:center;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C17F47" stroke-width="1.5" stroke-linecap="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </div>
+      <h3 style="color:var(--forest);margin-bottom:.5rem;">No products yet</h3>
+      <p style="color:var(--ink-l);margin-bottom:1.5rem;">Products in this category are coming soon.</p>
+      <a href="/products/" class="btn btn-outline">Browse All Products</a>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<!-- Related categories -->
+{% if related_categories %}
+<div style="background:var(--sand);border-top:1px solid var(--sand-d);padding:3.5rem 0;">
+  <div class="container">
+    <div class="section-label">Explore More</div>
+    <h3 style="color:var(--forest);margin-bottom:2rem;">Other categories</h3>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      {% for rel in related_categories %}
+      <a href="{{ rel.get_absolute_url }}"
+         style="display:flex;align-items:center;gap:.6rem;padding:.65rem 1.1rem;background:var(--white);border:1px solid var(--sand-d);border-radius:var(--r-md);font-size:.875rem;color:var(--forest);font-weight:500;transition:all .22s;"
+         onmouseover="this.style.borderColor='var(--forest)';this.style.boxShadow='var(--shadow-sm)'"
+         onmouseout="this.style.borderColor='var(--sand-d)';this.style.boxShadow='none'">
+        {{ rel.name }} →
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- Bottom CTA -->
+<div style="background:var(--forest);padding:3rem 0;">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;">
+    <div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#fff;font-weight:300;">
+        Need custom <em style="color:var(--clay-l);">{{ category.name|lower }}</em>?
+      </div>
+      <p style="color:rgba(255,255,255,.6);font-size:.875rem;margin-top:.3rem;">Private label, custom sizing and bulk pricing available.</p>
+    </div>
+    <a href="/inquiry/rfq/" class="btn btn-clay">Request a Quote</a>
+  </div>
+</div>
+
+{% endblock %}

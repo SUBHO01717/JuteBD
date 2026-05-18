@@ -1,0 +1,206 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load custom_filters %}
+
+{% block title %}About Us | EcoExport Bangladesh{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <div class="container">
+    <ol class="breadcrumb-list">
+      <li><a href="/">Home</a><span class="breadcrumb-sep">›</span></li>
+      <li>About Us</li>
+    </ol>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<div style="background:var(--forest);padding:5rem 0 4.5rem;position:relative;overflow:hidden;">
+  <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.06;" xmlns="http://www.w3.org/2000/svg">
+    <defs><pattern id="ab-w" x="0" y="0" width="36" height="36" patternUnits="userSpaceOnUse">
+      <rect x="0" y="6"  width="36" height="3" rx="1" fill="#fff"/>
+      <rect x="0" y="18" width="36" height="3" rx="1" fill="#fff"/>
+      <rect x="0" y="30" width="36" height="3" rx="1" fill="#fff"/>
+      <rect x="6"  y="0" width="3" height="36" rx="1" fill="#fff"/>
+      <rect x="18" y="0" width="3" height="36" rx="1" fill="#fff"/>
+      <rect x="30" y="0" width="3" height="36" rx="1" fill="#fff"/>
+    </pattern></defs>
+    <rect width="100%" height="100%" fill="url(#ab-w)"/>
+  </svg>
+  <div class="container" style="position:relative;max-width:760px;">
+    <div class="section-label" style="color:var(--clay-l);">Our Story</div>
+    <h1 style="color:#fff;font-weight:300;margin-bottom:1.25rem;">Rooted in Bangladesh,<br><em style="color:var(--clay-l);">crafted for the world.</em></h1>
+    <p style="color:rgba(255,255,255,.65);font-size:1.05rem;line-height:1.75;">We are a premier manufacturer and exporter of sustainable jute products, serving global brands and importers since 2010. Our mission is to bring the finest of Bangladesh's jute heritage to international markets — responsibly, ethically, and at export quality.</p>
+  </div>
+</div>
+
+<!-- Stats bar -->
+<div style="background:var(--clay);padding:0;">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);text-align:center;">
+      {% for stat in stats %}
+      <div style="padding:1.75rem 1rem;border-right:1px solid rgba(255,255,255,.2);">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:#fff;font-weight:500;line-height:1;">{{ stat.number }}</div>
+        <div style="font-size:.75rem;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.08em;margin-top:.3rem;">{{ stat.label }}</div>
+      </div>
+      {% empty %}
+      <div style="padding:1.75rem 1rem;border-right:1px solid rgba(255,255,255,.2);">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:#fff;font-weight:500;line-height:1;">15+</div>
+        <div style="font-size:.75rem;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.08em;margin-top:.3rem;">Years Exporting</div>
+      </div>
+      <div style="padding:1.75rem 1rem;border-right:1px solid rgba(255,255,255,.2);">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:#fff;font-weight:500;line-height:1;">500+</div>
+        <div style="font-size:.75rem;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.08em;margin-top:.3rem;">Products</div>
+      </div>
+      <div style="padding:1.75rem 1rem;border-right:1px solid rgba(255,255,255,.2);">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:#fff;font-weight:500;line-height:1;">40+</div>
+        <div style="font-size:.75rem;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.08em;margin-top:.3rem;">Countries</div>
+      </div>
+      <div style="padding:1.75rem 1rem;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:#fff;font-weight:500;line-height:1;">98%</div>
+        <div style="font-size:.75rem;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.08em;margin-top:.3rem;">Reorder Rate</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- Mission & Values -->
+<section class="section">
+  <div class="container">
+    <div class="split">
+      <!-- SVG illustration: jute plant + factory -->
+      <div style="background:var(--sand);border-radius:var(--r-xl);overflow:hidden;aspect-ratio:1;display:flex;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 400 400" width="380" xmlns="http://www.w3.org/2000/svg" aria-label="About us illustration">
+          <rect width="400" height="400" fill="#F5EFE4"/>
+          <!-- Ground -->
+          <rect y="300" width="400" height="100" fill="#D2C0A0" rx="0"/>
+          <!-- Factory/warehouse -->
+          <rect x="60" y="210" width="180" height="90" fill="#2A4A3E" rx="4"/>
+          <rect x="50" y="195" width="200" height="20" fill="#1A2F27" rx="3"/>
+          <!-- Windows -->
+          <rect x="80"  y="230" width="28" height="22" rx="3" fill="#E8C99A" opacity=".7"/>
+          <rect x="124" y="230" width="28" height="22" rx="3" fill="#E8C99A" opacity=".7"/>
+          <rect x="168" y="230" width="28" height="22" rx="3" fill="#E8C99A" opacity=".7"/>
+          <!-- Door -->
+          <rect x="127" y="263" width="46" height="37" rx="3" fill="#1A2F27"/>
+          <!-- Chimney -->
+          <rect x="200" y="160" width="18" height="40" rx="3" fill="#1A2F27"/>
+          <!-- Smoke rings -->
+          <ellipse cx="209" cy="152" rx="10" ry="6" fill="none" stroke="#888" stroke-width="2" opacity=".4"/>
+          <ellipse cx="212" cy="138" rx="14" ry="8" fill="none" stroke="#888" stroke-width="1.5" opacity=".25"/>
+          <!-- Jute plant (right) -->
+          <line x1="310" y1="300" x2="310" y2="120" stroke="#2A4A3E" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="275" cy="200" rx="38" ry="15" transform="rotate(-30 275 200)" fill="#3D6B5A" opacity=".7"/>
+          <ellipse cx="348" cy="175" rx="38" ry="15" transform="rotate(25 348 175)"  fill="#3D6B5A" opacity=".7"/>
+          <ellipse cx="268" cy="145" rx="32" ry="12" transform="rotate(-20 268 145)" fill="#2A4A3E" opacity=".6"/>
+          <ellipse cx="350" cy="130" rx="30" ry="11" transform="rotate(30 350 130)"  fill="#2A4A3E" opacity=".6"/>
+          <!-- Fibre bundles on ground -->
+          <rect x="70"  y="292" width="60" height="12" rx="4" fill="#C17F47" opacity=".7"/>
+          <rect x="145" y="294" width="50" height="10" rx="4" fill="#C17F47" opacity=".5"/>
+          <!-- Sun -->
+          <circle cx="340" cy="68" r="28" fill="#C17F47" opacity=".25"/>
+          <circle cx="340" cy="68" r="18" fill="#C17F47" opacity=".5"/>
+          <!-- Rays -->
+          <g stroke="#C17F47" stroke-width="2" opacity=".4" stroke-linecap="round">
+            <line x1="340" y1="32" x2="340" y2="22"/>
+            <line x1="340" y1="104" x2="340" y2="114"/>
+            <line x1="304" y1="68" x2="294" y2="68"/>
+            <line x1="376" y1="68" x2="386" y2="68"/>
+            <line x1="315" y1="43" x2="308" y2="36"/>
+            <line x1="365" y1="93" x2="372" y2="100"/>
+            <line x1="365" y1="43" x2="372" y2="36"/>
+            <line x1="315" y1="93" x2="308" y2="100"/>
+          </g>
+        </svg>
+      </div>
+
+      <div>
+        <div class="section-label">Who We Are</div>
+        <h2 style="color:var(--forest);margin-bottom:1.25rem;">Empowering artisans,<br>connecting markets</h2>
+        <p style="margin-bottom:1.1rem;">Founded in 2010, EcoExport Bangladesh grew from a small family workshop into a full-scale export operation employing over 400 skilled craftspeople — the majority of them women from rural communities in Narsingdi and Faridpur.</p>
+        <p style="margin-bottom:1.1rem;">We source raw jute directly from farmers within 80 km of our factory, ensuring traceability and fair-price procurement. Every product passes through our in-house quality lab before shipment.</p>
+        <p style="margin-bottom:2rem;">Today we supply supermarket chains, eco-retailers, fashion labels and industrial buyers across Europe, North America, Japan, and Australia — all from one address in Dhaka.</p>
+
+        <div style="display:flex;flex-direction:column;gap:.85rem;">
+          {% for value in values %}
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <div style="width:32px;height:32px;border-radius:50%;background:var(--forest);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8C99A" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <div style="font-weight:500;color:var(--ink);margin-bottom:.2rem;">{{ value.title }}</div>
+              <p style="font-size:.875rem;margin:0;">{{ value.description }}</p>
+            </div>
+          </div>
+          {% empty %}
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <div style="width:32px;height:32px;border-radius:50%;background:var(--forest);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8C99A" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <div style="font-weight:500;color:var(--ink);margin-bottom:.2rem;">Direct-from-factory pricing</div>
+              <p style="font-size:.875rem;margin:0;">No middlemen — you negotiate directly with our production team.</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <div style="width:32px;height:32px;border-radius:50%;background:var(--forest);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8C99A" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <div style="font-weight:500;color:var(--ink);margin-bottom:.2rem;">Full-chain traceability</div>
+              <p style="font-size:.875rem;margin:0;">Farm to port — we document every step for your compliance needs.</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:1rem;align-items:flex-start;">
+            <div style="width:32px;height:32px;border-radius:50%;background:var(--forest);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#E8C99A" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <div style="font-weight:500;color:var(--ink);margin-bottom:.2rem;">Women-led workforce</div>
+              <p style="font-size:.875rem;margin:0;">Over 70% of our production staff are women, earning above-sector wages.</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Certifications -->
+<section style="background:var(--sand);padding:4rem 0;border-top:1px solid var(--sand-d);border-bottom:1px solid var(--sand-d);">
+  <div class="container">
+    <div class="section-label" style="justify-content:center;">Compliance & Quality</div>
+    <h2 style="color:var(--forest);text-align:center;margin-bottom:3rem;">Certified &amp; audited</h2>
+    <div class="grid-4">
+      {% for cert in "ISO 9001:BSCI:OCS 100:Sedex:REACH:OEKO-TEX:SA8000:GRS"|split:":" %}
+      <div style="background:var(--white);border:1px solid var(--sand-d);border-radius:var(--r-lg);padding:1.5rem 1rem;text-align:center;">
+        <div style="width:48px;height:48px;border-radius:50%;background:var(--forest);margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E8C99A" stroke-width="2" stroke-linecap="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--forest);font-weight:500;">{{ cert }}</div>
+        <div style="font-size:.75rem;color:var(--ink-l);margin-top:.25rem;">Certified</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Team CTA -->
+<section class="section">
+  <div class="container" style="text-align:center;max-width:640px;">
+    <div class="section-label" style="justify-content:center;">Work With Us</div>
+    <h2 style="color:var(--forest);margin-bottom:1.25rem;">Ready to partner with us?</h2>
+    <p style="margin-bottom:2.5rem;">Whether you're placing your first order or looking to diversify your eco-product range, we'd love to hear from you.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="/inquiry/rfq/" class="btn btn-primary">Request a Quote</a>
+      <a href="/contact/" class="btn btn-outline">Contact the Team</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

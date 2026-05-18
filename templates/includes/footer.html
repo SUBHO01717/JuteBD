@@ -1,0 +1,61 @@
+<footer class="site-footer">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:clamp(1.5rem,4vw,3rem);">
+
+      <div>
+        <div class="footer-logo">EcoExport<span>BD</span></div>
+        <p class="footer-tagline">Premium sustainable jute &amp; eco-friendly<br>products from Bangladesh, since 2010.</p>
+        <div style="display:flex;flex-direction:column;gap:.45rem;">
+          <a href="tel:+8801234567890" style="font-size:.875rem;color:rgba(255,255,255,.55);transition:color .22s;" onmouseover="this.style.color='#E8C99A'" onmouseout="this.style.color='rgba(255,255,255,.55)'">+880 1234 567890</a>
+          <a href="mailto:info@ecoexportbd.com" style="font-size:.875rem;color:rgba(255,255,255,.55);transition:color .22s;" onmouseover="this.style.color='#E8C99A'" onmouseout="this.style.color='rgba(255,255,255,.55)'">info@ecoexportbd.com</a>
+          <span style="font-size:.875rem;color:rgba(255,255,255,.4);">Dhaka Export Processing Zone, Bangladesh</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="/about/">About Us</a></li>
+          <li><a href="/sustainability/">Sustainability</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Products</h5>
+        <ul>
+          <li><a href="/products/">All Products</a></li>
+          {% for category in random_categories %}
+          <li><a href="{{ category.get_absolute_url }}">{{ category.name }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Policies</h5>
+        <ul>
+          <li><a href="/moq-policy/">MOQ Policy</a></li>
+          <li><a href="/terms-conditions/">Terms</a></li>
+          <li><a href="/privacy-policy/">Privacy</a></li>
+          <li><a href="/inquiry/rfq/">Request RFQ</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 EcoExport Bangladesh. All rights reserved.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="LinkedIn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="#" aria-label="WhatsApp">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.93 2C6.44 2 2 6.44 2 11.93c0 1.99.58 3.84 1.58 5.4L2 22l4.87-1.56A9.85 9.85 0 0011.93 22C17.42 22 22 17.56 22 12.07 22 6.58 17.42 2 11.93 2z"/></svg>
+        </a>
+        <a href="#" aria-label="Email">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

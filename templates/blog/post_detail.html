@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ post.title }} | EcoExport BD Blog{% endblock %}
+{% block meta_description %}{{ post.excerpt|default:post.content|truncatewords:25 }}{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <div class="container">
+    <ol class="breadcrumb-list">
+      <li><a href="/">Home</a><span class="breadcrumb-sep">›</span></li>
+      <li><a href="/blog/">Blog</a><span class="breadcrumb-sep">›</span></li>
+      <li>{{ post.title|truncatewords:6 }}</li>
+    </ol>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<article>
+
+  <!-- Article hero / header -->
+  <div style="background:var(--sand);border-bottom:1px solid var(--sand-d);padding:3.5rem 0 0;">
+    <div class="container" style="max-width:860px;">
+      <div style="margin-bottom:1.25rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;">
+        {% if post.category %}
+        <span class="badge badge-eco">{{ post.category }}</span>
+        {% endif %}
+        <span style="font-size:.8rem;color:var(--ink-l);">{{ post.published_date|date:"F j, Y" }}</span>
+        {% if post.read_time %}
+        <span style="font-size:.8rem;color:var(--ink-l);">· {{ post.read_time }} min read</span>
+        {% endif %}
+      </div>
+      <h1 style="color:var(--forest);font-weight:400;margin-bottom:1.25rem;">{{ post.title }}</h1>
+      {% if post.excerpt %}
+      <p style="font-size:1.1rem;color:var(--ink-m);max-width:680px;line-height:1.7;margin-bottom:2.5rem;">{{ post.excerpt }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Featured image -->
+  {% if post.featured_image %}
+  <div style="background:var(--sand);">
+    <div class="container" style="max-width:860px;">
+      <img src="{{ post.featured_image.url }}" alt="{{ post.title }}"
+           style="width:100%;max-height:480px;object-fit:cover;border-radius:0 0 var(--r-xl) var(--r-xl);display:block;">
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Article body -->
+  <div class="section">
+    <div class="container" style="max-width:860px;">
+      <div style="display:grid;grid-template-columns:1fr 280px;gap:4rem;align-items:start;">
+
+        <!-- Content -->
+        <div class="article-body">
+          {{ post.content|safe }}
+        </div>
+
+        <!-- Sidebar -->
+        <aside style="position:sticky;top:88px;">
+
+          <!-- Author card -->
+          {% if post.author %}
+          <div style="background:var(--white);border:1px solid var(--sand-d);border-radius:var(--r-lg);padding:1.5rem;margin-bottom:1.5rem;">
+            <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-l);margin-bottom:.85rem;">Written by</div>
+            <div style="display:flex;align-items:center;gap:.85rem;">
+              <div style="width:44px;height:44px;border-radius:50%;background:var(--forest);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:#fff;flex-shrink:0;">
+                {{ post.author.get_full_name|default:post.author.username|first|upper }}
+              </div>
+              <div>
+                <div style="font-weight:500;color:var(--ink);font-size:.9rem;">{{ post.author.get_full_name|default:post.author.username }}</div>
+                <div style="font-size:.78rem;color:var(--ink-l);">EcoExport BD Team</div>
+              </div>
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- CTA box -->
+          <div style="background:var(--forest);border-radius:var(--r-lg);padding:1.75rem;color:#fff;">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;margin-bottom:.6rem;color:var(--clay-l);">Interested in our products?</div>
+            <p style="font-size:.85rem;color:rgba(255,255,255,.65);margin-bottom:1.25rem;">Request a quote and receive pricing, samples and lead times within 24 hours.</p>
+            <a href="/inquiry/rfq/" class="btn btn-clay" style="width:100%;justify-content:center;display:flex;">Get a Quote</a>
+          </div>
+
+          <!-- Related posts -->
+          {% if related_posts %}
+          <div style="margin-top:1.5rem;">
+            <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-l);margin-bottom:1rem;">Related Articles</div>
+            <div style="display:flex;flex-direction:column;gap:.75rem;">
+              {% for rp in related_posts %}
+              <a href="{{ rp.get_absolute_url }}" style="display:flex;gap:.75rem;align-items:flex-start;padding:.75rem;border:1px solid var(--sand-d);border-radius:var(--r-md);transition:border-color .22s,box-shadow .22s;" onmouseover="this.style.borderColor='var(--sand-dd)';this.style.boxShadow='var(--shadow-sm)'" onmouseout="this.style.borderColor='var(--sand-d)';this.style.boxShadow='none'">
+                <div style="font-size:.875rem;font-family:'Cormorant Garamond',serif;color:var(--forest);line-height:1.35;">{{ rp.title }}</div>
+              </a>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+
+        </aside>
+      </div>
+    </div>
+  </div>
+
+</article>
+
+<!-- Article body typography styles -->
+<style>
+.article-body { font-size: 1rem; line-height: 1.85; color: var(--ink-m); }
+.article-body h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; color: var(--forest); margin: 2.5rem 0 1rem; font-weight: 400; }
+.article-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: var(--forest); margin: 2rem 0 .75rem; font-weight: 400; }
+.article-body p  { margin-bottom: 1.35rem; }
+.article-body ul, .article-body ol { padding-left: 1.5rem; margin-bottom: 1.35rem; }
+.article-body li { margin-bottom: .4rem; }
+.article-body blockquote { border-left: 3px solid var(--clay); padding: .75rem 1.25rem; margin: 2rem 0; background: var(--sand); border-radius: 0 var(--r-md) var(--r-md) 0; }
+.article-body blockquote p { margin: 0; font-style: italic; color: var(--ink); }
+.article-body img { width: 100%; border-radius: var(--r-lg); margin: 1.5rem 0; }
+.article-body a { color: var(--clay); text-decoration: underline; text-underline-offset: 3px; }
+.article-body strong { color: var(--ink); font-weight: 600; }
+
+@media (max-width: 768px) {
+  .article-body + aside { display: none; }
+  article .container > div { grid-template-columns: 1fr !important; }
+}
+</style>
+
+{% endblock %}

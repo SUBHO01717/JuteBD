@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} | EcoExport BD{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <div class="container">
+    <ol class="breadcrumb-list">
+      <li><a href="/">Home</a><span class="breadcrumb-sep">›</span></li>
+      <li><a href="/products/">Products</a><span class="breadcrumb-sep">›</span></li>
+      {% if product.category %}
+      <li><a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a><span class="breadcrumb-sep">›</span></li>
+      {% endif %}
+      <li>{{ product.name }}</li>
+    </ol>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="split">
+
+      <!-- Product Image Gallery -->
+      <div>
+        <!-- Main Image Display -->
+        <div style="background:var(--sand);border-radius:var(--r-xl);aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-bottom:1.5rem;">
+          {% if product.main_image or product.gallery_images.all %}
+            <img class="main-product-img" 
+                 src="{% if product.main_image %}{{ product.main_image.url }}{% else %}{{ product.gallery_images.first.image.url }}{% endif %}" 
+                 alt="{{ product.name }}"
+                 style="width:100%;height:100%;object-fit:contain;display:block;">
+          {% else %}
+            <!-- SVG product illustration placeholder -->
+            <svg viewBox="0 0 360 360" width="320" xmlns="http://www.w3.org/2000/svg" aria-label="Product illustration">
+              <!-- weave background -->
+              <rect width="360" height="360" fill="#F5EFE4" rx="20"/>
+              <g fill="#C17F47" opacity=".25">
+                <rect x="0"  y="35"  width="360" height="10" rx="3"/>
+                <rect x="0"  y="75"  width="360" height="10" rx="3"/>
+                <rect x="0"  y="115" width="360" height="10" rx="3"/>
+                <rect x="0"  y="155" width="360" height="10" rx="3"/>
+                <rect x="0"  y="195" width="360" height="10" rx="3"/>
+                <rect x="0"  y="235" width="360" height="10" rx="3"/>
+                <rect x="0"  y="275" width="360" height="10" rx="3"/>
+                <rect x="0"  y="315" width="360" height="10" rx="3"/>
+              </g>
+              <g fill="#8B5A2B" opacity=".3">
+                <rect x="35"  y="0" width="10" height="360" rx="3"/>
+                <rect x="75"  y="0" width="10" height="360" rx="3"/>
+                <rect x="115" y="0" width="10" height="360" rx="3"/>
+                <rect x="155" y="0" width="10" height="360" rx="3"/>
+                <rect x="195" y="0" width="10" height="360" rx="3"/>
+                <rect x="235" y="0" width="10" height="360" rx="3"/>
+                <rect x="275" y="0" width="10" height="360" rx="3"/>
+                <rect x="315" y="0" width="10" height="360" rx="3"/>
+              </g>
+              <!-- bag silhouette -->
+              <rect x="110" y="160" width="140" height="140" rx="10" fill="#2A4A3E" opacity=".85"/>
+              <path d="M130 160 C130 130 230 130 230 160" fill="none" stroke="#2A4A3E" stroke-width="8" stroke-linecap="round" opacity=".85"/>
+              <line x1="110" y1="210" x2="250" y2="210" stroke="#E8C99A" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <line x1="110" y1="250" x2="250" y2="250" stroke="#E8C99A" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <line x1="165" y1="160" x2="165" y2="300" stroke="#E8C99A" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <line x1="195" y1="160" x2="195" y2="300" stroke="#E8C99A" stroke-width="1.5" stroke-dasharray="5 4"/>
+            </svg>
+          {% endif %}
+        </div>
+
+        <!-- Image Gallery Thumbnails -->
+        {% if product.gallery_images.all %}
+        <div>
+          <h5 style="font-size:.85rem;color:var(--ink-m);margin-bottom:.75rem;text-transform:uppercase;letter-spacing:.05em;">Gallery</h5>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:.75rem;overflow-x:auto;">
+            <!-- Show main image first if available -->
+            {% if product.main_image %}
+            <div style="cursor:pointer;border-radius:var(--r-md);overflow:hidden;border:2px solid rgba(42,74,62,.2);transition:all .2s;" 
+                 onclick="document.querySelector('.main-product-img').src='{{ product.main_image.url }}'">
+              <img src="{{ product.main_image.url }}" alt="{{ product.name }}"
+                   style="width:100%;aspect-ratio:1;object-fit:cover;display:block;">
+            </div>
+            {% endif %}
+            
+            <!-- Show gallery images -->
+            {% for img in product.gallery_images.all %}
+            <div style="cursor:pointer;border-radius:var(--r-md);overflow:hidden;border:2px solid rgba(42,74,62,.2);transition:all .2s;" 
+                 onclick="this.style.borderColor='var(--forest)';document.querySelector('.main-product-img').src='{{ img.image.url }}'" 
+                 onmouseover="this.style.borderColor='rgba(42,74,62,.5)'" 
+                 onmouseout="this.style.borderColor='rgba(42,74,62,.2)'">
+              <img src="{{ img.image.url }}" alt="{{ img.alt_text|default:product.name }}"
+                   style="width:100%;aspect-ratio:1;object-fit:cover;display:block;">
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- Product info -->
+      <div>
+        <div style="display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap;">
+          {% if product.category %}
+          <span class="badge badge-eco">{{ product.category.name }}</span>
+          {% endif %}
+          <span class="badge badge-export">Export Ready</span>
+          <span class="badge" style="background:rgba(42,74,62,.1);color:var(--forest);">Eco-Certified</span>
+        </div>
+
+        <h1 style="color:var(--forest);margin-bottom:1rem;">{{ product.name }}</h1>
+        <div style="margin-bottom:2rem;color:var(--ink-m);font-size:.975rem;line-height:1.8;">
+          {{ product.description|safe }}
+        </div>
+
+        <!-- Specs -->
+        <div style="background:var(--sand);border-radius:var(--r-lg);padding:1.5rem 1.75rem;margin-bottom:2rem;">
+          <h4 style="color:var(--forest);font-family:'DM Sans',sans-serif;font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;font-weight:500;margin-bottom:1.1rem;">Product Specifications</h4>
+          <table class="spec-table">
+            <tr><td>Material</td><td>{{ product.material|default:"100% Natural Jute" }}</td></tr>
+            <tr><td>MOQ</td><td>{{ product.moq|default:"500" }} pieces</td></tr>
+            <tr><td>Lead Time</td><td>{{ product.lead_time|default:"30–45 days" }}</td></tr>
+            <tr><td>FOB Port</td><td>{{ product.fob_port|default:"Chittagong, Bangladesh" }}</td></tr>
+            {% if product.dimensions %}<tr><td>Dimensions</td><td>{{ product.dimensions }}</td></tr>{% endif %}
+            {% if product.weight %}<tr><td>Weight</td><td>{{ product.weight }}</td></tr>{% endif %}
+            {% if product.price_range %}<tr><td>Price Range</td><td>{{ product.price_range }}</td></tr>{% endif %}
+          </table>
+        </div>
+
+        <!-- Actions -->
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+          <a href="{% url 'inquiries:rfq_form' %}?product={{ product.id }}" class="btn btn-primary" style="flex:1;justify-content:center;">
+            Request Quotation
+          </a>
+          <a href="https://wa.me/8801234567890?text=Hi%2C%20I%27m%20interested%20in%20{{ product.name|urlencode }}" target="_blank" rel="noopener" class="btn btn-wa" style="flex:1;justify-content:center;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.93 2C6.44 2 2 6.44 2 11.93c0 1.99.58 3.84 1.58 5.4L2 22l4.87-1.56A9.85 9.85 0 0011.93 22C17.42 22 22 17.56 22 12.07 22 6.58 17.42 2 11.93 2z"/></svg>
+            WhatsApp
+          </a>
+        </div>
+
+        <p style="font-size:.8rem;color:var(--ink-l);">
+          ✓ Sample orders available &nbsp;·&nbsp; ✓ Custom sizing &nbsp;·&nbsp; ✓ Private label printing
+        </p>
+      </div>
+    </div>
+
+    <!-- Related products -->
+    {% if related_products %}
+    <div style="margin-top:5rem;">
+      <div class="section-label">Related Products</div>
+      <h3 style="color:var(--forest);margin-bottom:2rem;">You might also like</h3>
+      <div class="grid-4">
+        {% for rel in related_products %}
+        <div class="product-card">
+          <a href="{{ rel.get_absolute_url }}">
+            {% if rel.main_image %}
+              <img src="{{ rel.main_image.url }}" alt="{{ rel.name }}" class="product-thumb" loading="lazy">
+            {% else %}
+              <div class="product-thumb-placeholder" style="background:var(--sand);"></div>
+            {% endif %}
+            <div class="product-body">
+              <div class="product-name">{{ rel.name }}</div>
+              <div class="product-meta">
+                <span class="product-moq">MOQ: <strong>{{ rel.moq }}</strong></span>
+                <span class="product-link">View →</span>
+              </div>
+            </div>
+          </a>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  .main-product-img {
+    transition: opacity 0.3s ease;
+  }
+  
+  .main-product-img.loading {
+    opacity: 0.7;
+  }
+</style>
+{% endblock %}

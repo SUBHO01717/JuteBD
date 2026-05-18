@@ -1,0 +1,177 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load custom_filters %}
+
+{% block title %}Sustainability | EcoExport Bangladesh{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <div class="container">
+    <ol class="breadcrumb-list">
+      <li><a href="/">Home</a><span class="breadcrumb-sep">›</span></li>
+      <li>Sustainability</li>
+    </ol>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<div style="background:var(--forest-d);padding:5rem 0 4.5rem;position:relative;overflow:hidden;">
+  <!-- Leaf pattern SVG -->
+  <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.07;" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <g fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round">
+      <ellipse cx="60"  cy="60"  rx="40" ry="18" transform="rotate(-35 60 60)"/>
+      <line   x1="60"  y1="42"  x2="60"  y2="78"/>
+      <ellipse cx="200" cy="40"  rx="40" ry="18" transform="rotate(20 200 40)"/>
+      <line   x1="200" y1="22"  x2="200" y2="58"/>
+      <ellipse cx="340" cy="70"  rx="40" ry="18" transform="rotate(-25 340 70)"/>
+      <line   x1="340" y1="52"  x2="340" y2="88"/>
+      <ellipse cx="100" cy="180" rx="40" ry="18" transform="rotate(30 100 180)"/>
+      <line   x1="100" y1="162" x2="100" y2="198"/>
+      <ellipse cx="260" cy="200" rx="40" ry="18" transform="rotate(-20 260 200)"/>
+      <line   x1="260" y1="182" x2="260" y2="218"/>
+      <ellipse cx="380" cy="170" rx="36" ry="16" transform="rotate(15 380 170)"/>
+      <line   x1="380" y1="154" x2="380" y2="186"/>
+      <ellipse cx="30"  cy="260" rx="36" ry="15" transform="rotate(-10 30 260)"/>
+      <line   x1="30"  y1="245" x2="30"  y2="275"/>
+      <ellipse cx="180" cy="260" rx="36" ry="15" transform="rotate(25 180 260)"/>
+      <line   x1="180" y1="245" x2="180" y2="275"/>
+    </g>
+  </svg>
+  <div class="container" style="position:relative;max-width:740px;">
+    <div class="section-label" style="color:var(--clay-l);">Our Commitment</div>
+    <h1 style="color:#fff;font-weight:300;margin-bottom:1.25rem;">Sustainable by<br><em style="color:var(--clay-l);">nature</em></h1>
+    <p style="color:rgba(255,255,255,.65);font-size:1.05rem;max-width:580px;line-height:1.75;">Jute is one of the world's most sustainable natural fibres — biodegradable, carbon-neutral in growth, and cultivated without pesticides. At EcoExport BD, sustainability isn't a marketing claim. It's the foundation of how we operate.</p>
+  </div>
+</div>
+
+<!-- Key pillars -->
+<section class="section">
+  <div class="container">
+    <div class="section-label" style="justify-content:center;">Our Pillars</div>
+    <h2 style="color:var(--forest);text-align:center;margin-bottom:3.5rem;">How we live our values</h2>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;">
+
+      <!-- Pillar 1 -->
+      <div style="border:1px solid var(--sand-d);border-radius:var(--r-xl);overflow:hidden;background:var(--white);">
+        <div style="background:var(--forest);padding:2rem 2rem 1.5rem;position:relative;overflow:hidden;">
+          <svg style="position:absolute;right:-10px;bottom:-10px;opacity:.12;" width="100" height="100" viewBox="0 0 24 24" fill="#fff">
+            <path d="M17 8C8 10 5.9 16.17 3.82 19.95c-.3.55.29 1.14.82.8.96-.58 1.89-1.1 2.84-1.1 2.64 0 4.17 1.49 6.03 1.49 2.47 0 3.74-1.49 5.49-1.49.94 0 2 .43 3 1.05.54.34 1.12-.26.84-.82C20.17 16.5 18 10.5 17 8z"/>
+          </svg>
+          <div style="width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8C99A" stroke-width="1.8" stroke-linecap="round">
+              <path d="M17 8C8 10 5.9 16.17 3.82 19.95c-.3.55.29 1.14.82.8.96-.58 1.89-1.1 2.84-1.1 2.64 0 4.17 1.49 6.03 1.49 2.47 0 3.74-1.49 5.49-1.49.94 0 2 .43 3 1.05.54.34 1.12-.26.84-.82C20.17 16.5 18 10.5 17 8z"/>
+            </svg>
+          </div>
+          <h3 style="color:#fff;font-size:1.3rem;font-weight:400;">100% Biodegradable</h3>
+        </div>
+        <div style="padding:1.5rem 2rem 2rem;">
+          <p style="margin-bottom:1rem;">Jute fibre decomposes naturally within months in soil — leaving no microplastic residue. Our products replace millions of single-use plastic bags and packaging each year.</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:.5rem;">
+            <li style="font-size:.875rem;color:var(--ink-m);display:flex;gap:.5rem;"><span style="color:var(--forest);font-weight:600;">✓</span> Decomposes in 1–2 years</li>
+            <li style="font-size:.875rem;color:var(--ink-m);display:flex;gap:.5rem;"><span style="color:var(--forest);font-weight:600;">✓</span> No synthetic coatings by default</li>
+            <li style="font-size:.875rem;color:var(--ink-m);display:flex;gap:.5rem;"><span style="color:var(--forest);font-weight:600;">✓</span> FSC-registered paper linings available</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Pillar 2 -->
+      <div style="border:1px solid var(--sand-d);border-radius:var(--r-xl);overflow:hidden;background:var(--white);">
+        <div style="background:var(--clay-d);padding:2rem 2rem 1.5rem;position:relative;overflow:hidden;">
+          <svg style="position:absolute;right:-10px;bottom:-10px;opacity:.12;" width="100" height="100" viewBox="0 0 24 24" fill="#fff">
+            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+          </svg>
+          <div style="width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8C99A" stroke-width="1.8" stroke-linecap="round">
+              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+            </svg>
+          </div>
+          <h3 style="color:#fff;font-size:1.3rem;font-weight:400;">Ethical Employment</h3>
+        </div>
+        <div style="padding:1.5rem 2rem 2rem;">
+          <p style="margin-bottom:1rem;">Over 70% of our workforce are women from rural communities. We pay above Bangladesh's minimum wage, provide safe working conditions and on-site childcare — verified annually by Sedex and BSCI auditors.</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:.5rem;">
+            <li style="font-size:.875rem;color:var(--ink-m);display:flex;gap:.5rem;"><span style="color:var(--clay-d);font-weight:600;">✓</span> 400+ direct employees</li>
+            <li style="font-size:.875rem;color:var(--ink-m);display:flex;gap:.5rem;"><span style="color:var(--clay-d);font-weight:600;">✓</span> Sedex & BSCI annual audits</li>
+            <li style="font-size:.875rem;color:var(--ink-m);display:flex;gap:.5rem;"><span style="color:var(--clay-d);font-weight:600;">✓</span> No child labour — zero tolerance</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Pillar 3 -->
+      <div style="border:1px solid var(--sand-d);border-radius:var(--r-xl);overflow:hidden;background:var(--white);">
+        <div style="background:#1A2F27;padding:2rem 2rem 1.5rem;position:relative;overflow:hidden;">
+          <div style="width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8C99A" stroke-width="1.8" stroke-linecap="round">
+              <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+              <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/>
+            </svg>
+          </div>
+          <h3 style="color:#fff;font-size:1.3rem;font-weight:400;">Zero-Waste Production</h3>
+        </div>
+        <div style="padding:1.5rem 2rem 2rem;">
+          <p style="margin-bottom:1rem;">Jute offcuts are repurposed into geotextiles, composite materials and biomass energy. Our Dhaka facility runs on 40% solar energy, and we target net-zero factory emissions by 2028.</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:.5rem;">
+            <li style="font-size:.875rem;color:var(--ink-m);display:flex;gap:.5rem;"><span style="color:var(--forest);font-weight:600;">✓</span> 40% solar-powered factory</li>
+            <li style="font-size:.875rem;color:var(--ink-m);display:flex;gap:.5rem;"><span style="color:var(--forest);font-weight:600;">✓</span> 100% offcut reuse programme</li>
+            <li style="font-size:.875rem;color:var(--ink-m);display:flex;gap:.5rem;"><span style="color:var(--forest);font-weight:600;">✓</span> Net-zero target: 2028</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Impact numbers -->
+<div style="background:var(--sand);border-top:1px solid var(--sand-d);border-bottom:1px solid var(--sand-d);padding:4rem 0;">
+  <div class="container">
+    <div class="section-label" style="justify-content:center;">Our Impact in 2024</div>
+    <h2 style="color:var(--forest);text-align:center;margin-bottom:3rem;">Numbers that matter</h2>
+    <div class="grid-4">
+      {% for item in "2.4M|Plastic bags replaced:1,200|Farmer families supported:68%|Carbon offset vs plastic:40%|Renewable energy use"|split:":" %}
+      {% with parts=item|split:"|" %}
+      <div style="text-align:center;padding:1.5rem;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2.8rem;color:var(--clay);font-weight:500;line-height:1;margin-bottom:.4rem;">{{ parts.0 }}</div>
+        <div style="font-size:.82rem;color:var(--ink-l);text-transform:uppercase;letter-spacing:.08em;">{{ parts.1 }}</div>
+      </div>
+      {% endwith %}
+      {% empty %}
+      <div style="text-align:center;padding:1.5rem;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2.8rem;color:var(--clay);font-weight:500;line-height:1;margin-bottom:.4rem;">2.4M</div>
+        <div style="font-size:.82rem;color:var(--ink-l);text-transform:uppercase;letter-spacing:.08em;">Plastic bags replaced</div>
+      </div>
+      <div style="text-align:center;padding:1.5rem;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2.8rem;color:var(--clay);font-weight:500;line-height:1;margin-bottom:.4rem;">1,200</div>
+        <div style="font-size:.82rem;color:var(--ink-l);text-transform:uppercase;letter-spacing:.08em;">Farmer families supported</div>
+      </div>
+      <div style="text-align:center;padding:1.5rem;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2.8rem;color:var(--clay);font-weight:500;line-height:1;margin-bottom:.4rem;">68%</div>
+        <div style="font-size:.82rem;color:var(--ink-l);text-transform:uppercase;letter-spacing:.08em;">Carbon offset vs plastic</div>
+      </div>
+      <div style="text-align:center;padding:1.5rem;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2.8rem;color:var(--clay);font-weight:500;line-height:1;margin-bottom:.4rem;">40%</div>
+        <div style="font-size:.82rem;color:var(--ink-l);text-transform:uppercase;letter-spacing:.08em;">Renewable energy use</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- Download section -->
+<section class="section">
+  <div class="container" style="text-align:center;max-width:600px;">
+    <div class="section-label" style="justify-content:center;">Documentation</div>
+    <h2 style="color:var(--forest);margin-bottom:1rem;">Download our reports</h2>
+    <p style="margin-bottom:2.5rem;">Full sustainability reports, certification documents and supply-chain transparency disclosures are available for our B2B partners.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="/contact/" class="btn btn-primary">Request Documents</a>
+      <a href="/inquiry/rfq/" class="btn btn-outline">Start Sourcing</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

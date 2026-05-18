@@ -1,0 +1,386 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load custom_filters %}
+
+{% block title %}Premium Sustainable Jute Export Supplier — Bangladesh{% endblock %}
+
+{% block content %}
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <!-- SVG woven texture pattern (no images needed) -->
+  <svg class="hero-pattern" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+    <defs>
+      <pattern id="weave" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+        <!-- horizontal strands -->
+        <rect x="0"  y="4"  width="40" height="3" rx="1" fill="#fff"/>
+        <rect x="0"  y="14" width="40" height="3" rx="1" fill="#fff"/>
+        <rect x="0"  y="24" width="40" height="3" rx="1" fill="#fff"/>
+        <rect x="0"  y="34" width="40" height="3" rx="1" fill="#fff"/>
+        <!-- vertical strands interleaved -->
+        <rect x="4"  y="0"  width="3" height="20" rx="1" fill="#fff" opacity=".6"/>
+        <rect x="14" y="0"  width="3" height="20" rx="1" fill="#fff" opacity=".6"/>
+        <rect x="24" y="0"  width="3" height="20" rx="1" fill="#fff" opacity=".6"/>
+        <rect x="34" y="0"  width="3" height="20" rx="1" fill="#fff" opacity=".6"/>
+        <rect x="4"  y="20" width="3" height="20" rx="1" fill="#fff" opacity=".4"/>
+        <rect x="14" y="20" width="3" height="20" rx="1" fill="#fff" opacity=".4"/>
+        <rect x="24" y="20" width="3" height="20" rx="1" fill="#fff" opacity=".4"/>
+        <rect x="34" y="20" width="3" height="20" rx="1" fill="#fff" opacity=".4"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#weave)"/>
+  </svg>
+
+  <!-- Decorative jute fiber illustration (right side) -->
+  <svg class="hero-visual" viewBox="0 0 500 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g fill="none" stroke="#fff" stroke-linecap="round">
+      <path stroke-width="3" d="M250 50 C200 150 160 250 180 400 C200 500 250 550 250 550"/>
+      <path stroke-width="2" d="M250 50 C300 150 340 250 320 400 C300 500 250 550 250 550"/>
+      <path stroke-width="1.5" d="M180 120 C220 110 280 115 320 120"/>
+      <path stroke-width="1.5" d="M160 200 C200 185 310 185 340 200"/>
+      <path stroke-width="1.5" d="M165 280 C210 265 295 265 335 280"/>
+      <path stroke-width="1.5" d="M175 360 C215 345 290 345 325 360"/>
+      <path stroke-width="1"   d="M190 440 C220 428 285 428 310 440"/>
+      <!-- leaf shapes -->
+      <ellipse cx="130" cy="160" rx="45" ry="18" transform="rotate(-30 130 160)" stroke-width="1.5"/>
+      <ellipse cx="370" cy="230" rx="45" ry="18" transform="rotate(25 370 230)"  stroke-width="1.5"/>
+      <ellipse cx="120" cy="320" rx="42" ry="16" transform="rotate(-20 120 320)" stroke-width="1.5"/>
+    </g>
+  </svg>
+
+  <div class="container">
+    <div class="hero-content fade-up">
+      <span class="hero-eyebrow">Bangladesh Premium Exporter</span>
+      <h1>Natural fibres,<br><em>global reach.</em></h1>
+      <p>We craft and export premium jute products — bags, home décor, packaging — to importers across Europe, North America and Asia. 100% biodegradable, ethically made.</p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+        <a href="/products/" class="btn btn-clay">Browse Collection</a>
+        <a href="/inquiry/rfq/" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.4);" onmouseover="this.style.background='rgba(255,255,255,.1)'" onmouseout="this.style.background='transparent'">Request a Quote</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">500+</div>
+          <div class="hero-stat-label">Products</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">40+</div>
+          <div class="hero-stat-label">Countries</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">15yr</div>
+          <div class="hero-stat-label">Experience</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">98%</div>
+          <div class="hero-stat-label">Reorder Rate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TRUST STRIP ═══ -->
+<div class="strip">
+  <div class="strip-inner">
+    {% with items="ISO 9001 Certified,BSCI Audited,OCS 100 Certified,Sedex Member,REACH Compliant,Custom Branding,Flexible MOQ,On-time Delivery,ISO 9001 Certified,BSCI Audited,OCS 100 Certified,Sedex Member,REACH Compliant,Custom Branding,Flexible MOQ,On-time Delivery" %}
+    {% for item in items|split:"," %}
+      <span class="strip-item">{{ item|replace:"_: " }}<span class="strip-dot"></span></span>
+    {% endfor %}
+    {% endwith %}
+    <span class="strip-item">ISO 9001 Certified<span class="strip-dot"></span></span>
+    <span class="strip-item">BSCI Audited<span class="strip-dot"></span></span>
+    <span class="strip-item">OCS 100 Certified<span class="strip-dot"></span></span>
+    <span class="strip-item">Sedex Member<span class="strip-dot"></span></span>
+    <span class="strip-item">REACH Compliant<span class="strip-dot"></span></span>
+    <span class="strip-item">Custom Branding<span class="strip-dot"></span></span>
+    <span class="strip-item">Flexible MOQ<span class="strip-dot"></span></span>
+    <span class="strip-item">On-time Delivery<span class="strip-dot"></span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="strip-item">ISO 9001 Certified<span class="strip-dot"></span></span>
+    <span class="strip-item">BSCI Audited<span class="strip-dot"></span></span>
+    <span class="strip-item">OCS 100 Certified<span class="strip-dot"></span></span>
+    <span class="strip-item">Sedex Member<span class="strip-dot"></span></span>
+    <span class="strip-item">REACH Compliant<span class="strip-dot"></span></span>
+    <span class="strip-item">Custom Branding<span class="strip-dot"></span></span>
+    <span class="strip-item">Flexible MOQ<span class="strip-dot"></span></span>
+    <span class="strip-item">On-time Delivery<span class="strip-dot"></span></span>
+  </div>
+</div>
+
+<!-- ═══ FEATURED PRODUCTS ═══ -->
+<section class="section">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem;">
+      <div>
+        <div class="section-label">Our Products</div>
+        <h2 style="color:var(--forest);">Handcrafted for<br>the global market</h2>
+      </div>
+      <a href="/products/" class="btn btn-outline">View All Products →</a>
+    </div>
+
+    <div class="grid-4">
+      {% for product in featured_products %}
+      <div class="product-card fade-up delay-{{ forloop.counter }}">
+        <a href="{{ product.get_absolute_url }}">
+          {% if product.main_image %}
+            <img src="{{ product.main_image.url }}" alt="{{ product.name }}" class="product-thumb" loading="lazy">
+          {% else %}
+            <div class="product-thumb-placeholder">
+              <!-- SVG jute bag illustration placeholder -->
+              <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="20" y="30" width="40" height="36" rx="4" stroke="#C17F47" stroke-width="2"/>
+                <path d="M28 30 C28 22 52 22 52 30" stroke="#C17F47" stroke-width="2" fill="none"/>
+                <line x1="20" y1="42" x2="60" y2="42" stroke="#C17F47" stroke-width="1" stroke-dasharray="3 3"/>
+                <line x1="20" y1="52" x2="60" y2="52" stroke="#C17F47" stroke-width="1" stroke-dasharray="3 3"/>
+                <line x1="32" y1="30" x2="32" y2="66" stroke="#C17F47" stroke-width="1" stroke-dasharray="3 3"/>
+                <line x1="48" y1="30" x2="48" y2="66" stroke="#C17F47" stroke-width="1" stroke-dasharray="3 3"/>
+              </svg>
+            </div>
+          {% endif %}
+          <div class="product-body">
+            <div class="product-tag">{{ product.category|default:"Jute" }}</div>
+            <div class="product-name">{{ product.name }}</div>
+            <p class="product-desc">{{ product.short_description|truncatewords:12 }}</p>
+            <div class="product-meta">
+              <span class="product-moq">MOQ: <strong>{{ product.moq }}</strong></span>
+              <span class="product-link">Details →</span>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% empty %}
+      {% for i in "1234"|make_list %}
+      <div class="product-card">
+        <div class="product-thumb-placeholder">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="20" y="30" width="40" height="36" rx="4" stroke="#C17F47" stroke-width="2"/>
+            <path d="M28 30 C28 22 52 22 52 30" stroke="#C17F47" stroke-width="2" fill="none"/>
+            <line x1="20" y1="42" x2="60" y2="42" stroke="#C17F47" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="20" y1="52" x2="60" y2="52" stroke="#C17F47" stroke-width="1" stroke-dasharray="3 3"/>
+          </svg>
+        </div>
+        <div class="product-body">
+          <div class="product-tag">Jute</div>
+          <div class="product-name">Sample Product {{ forloop.counter }}</div>
+          <p class="product-desc">Premium quality jute product, ethically sourced and crafted.</p>
+          <div class="product-meta">
+            <span class="product-moq">MOQ: <strong>500 pcs</strong></span>
+            <span class="product-link">Details →</span>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY US ═══ -->
+<section class="section bg-sand">
+  <div class="container">
+    <div class="section-label" style="justify-content:center;">Why Choose Us</div>
+    <h2 style="color:var(--forest);text-align:center;margin-bottom:3.5rem;">The EcoExport BD<br>difference</h2>
+
+    <div class="grid-3">
+      {% for feat in features %}
+      <div style="padding:2rem 1.5rem;">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8C99A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <h3 style="color:var(--forest);margin-bottom:.6rem;">{{ feat.title }}</h3>
+        <p>{{ feat.description }}</p>
+      </div>
+      {% empty %}
+      <!-- Hardcoded defaults if context not available -->
+      <div style="padding:2rem 1.5rem;">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8C99A" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 style="color:var(--forest);margin-bottom:.6rem;">Quality Certified</h3>
+        <p>ISO 9001, BSCI, and OCS 100 certifications ensure consistent quality at every production step.</p>
+      </div>
+      <div style="padding:2rem 1.5rem;">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8C99A" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg>
+        </div>
+        <h3 style="color:var(--forest);margin-bottom:.6rem;">Global Logistics</h3>
+        <p>Experienced in shipping to 40+ countries with full documentation support and flexible incoterms.</p>
+      </div>
+      <div style="padding:2rem 1.5rem;">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8C99A" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3 style="color:var(--forest);margin-bottom:.6rem;">Custom Branding</h3>
+        <p>Private label and custom design services — your logo, your colours, your packaging, from 300 pcs.</p>
+      </div>
+      <div style="padding:2rem 1.5rem;">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8C99A" stroke-width="2" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3 style="color:var(--forest);margin-bottom:.6rem;">500+ Products</h3>
+        <p>From shopping bags and baskets to rugs and industrial sacking — extensive catalogue for every need.</p>
+      </div>
+      <div style="padding:2rem 1.5rem;">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8C99A" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3 style="color:var(--forest);margin-bottom:.6rem;">On-time Delivery</h3>
+        <p>Transparent production tracking and committed lead times — we know your business depends on it.</p>
+      </div>
+      <div style="padding:2rem 1.5rem;">
+        <div class="feature-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8C99A" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        <h3 style="color:var(--forest);margin-bottom:.6rem;">Ethical Production</h3>
+        <p>Fair wages, safe working conditions and responsible sourcing — verified by third-party auditors.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT SPLIT ═══ -->
+<section class="section">
+  <div class="container">
+    <div class="split">
+      <!-- SVG illustration instead of image -->
+      <div class="split-visual" style="aspect-ratio:1;display:flex;align-items:center;justify-content:center;">
+        <svg viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:420px;" aria-label="Jute weaving illustration">
+          <rect width="420" height="420" fill="#F5EFE4"/>
+          <!-- woven pattern -->
+          <g stroke="#C17F47" stroke-linecap="round">
+            {% for i in "0123456789"|make_list %}
+            <line x1="0" y1="{{ forloop.counter0|add:0 }}" x2="420" y2="{{ forloop.counter0|add:0 }}" stroke-width="18" stroke-opacity=".2"/>
+            {% endfor %}
+          </g>
+          <!-- Horizontal strands -->
+          <g fill="#8B5A2B" opacity=".35">
+            <rect x="0"  y="40"  width="420" height="12" rx="4"/>
+            <rect x="0"  y="80"  width="420" height="12" rx="4"/>
+            <rect x="0"  y="120" width="420" height="12" rx="4"/>
+            <rect x="0"  y="160" width="420" height="12" rx="4"/>
+            <rect x="0"  y="200" width="420" height="12" rx="4"/>
+            <rect x="0"  y="240" width="420" height="12" rx="4"/>
+            <rect x="0"  y="280" width="420" height="12" rx="4"/>
+            <rect x="0"  y="320" width="420" height="12" rx="4"/>
+            <rect x="0"  y="360" width="420" height="12" rx="4"/>
+          </g>
+          <!-- Vertical strands over/under -->
+          <g fill="#C17F47" opacity=".5">
+            <rect x="40"  y="0"  width="12" height="56" rx="3"/>
+            <rect x="40"  y="96" width="12" height="40" rx="3"/>
+            <rect x="40"  y="176"width="12" height="40" rx="3"/>
+            <rect x="40"  y="256"width="12" height="40" rx="3"/>
+            <rect x="40"  y="336"width="12" height="84" rx="3"/>
+            <rect x="120" y="0"  width="12" height="96" rx="3"/>
+            <rect x="120" y="136"width="12" height="40" rx="3"/>
+            <rect x="120" y="216"width="12" height="40" rx="3"/>
+            <rect x="120" y="296"width="12" height="124"rx="3"/>
+            <rect x="200" y="0"  width="12" height="56" rx="3"/>
+            <rect x="200" y="96" width="12" height="40" rx="3"/>
+            <rect x="200" y="176"width="12" height="40" rx="3"/>
+            <rect x="200" y="256"width="12" height="40" rx="3"/>
+            <rect x="200" y="336"width="12" height="84" rx="3"/>
+            <rect x="280" y="0"  width="12" height="96" rx="3"/>
+            <rect x="280" y="136"width="12" height="40" rx="3"/>
+            <rect x="280" y="216"width="12" height="40" rx="3"/>
+            <rect x="280" y="296"width="12" height="124"rx="3"/>
+            <rect x="360" y="0"  width="12" height="56" rx="3"/>
+            <rect x="360" y="96" width="12" height="40" rx="3"/>
+            <rect x="360" y="176"width="12" height="40" rx="3"/>
+            <rect x="360" y="256"width="12" height="40" rx="3"/>
+            <rect x="360" y="336"width="12" height="84" rx="3"/>
+          </g>
+          <!-- centre badge -->
+          <circle cx="210" cy="210" r="72" fill="#2A4A3E"/>
+          <text x="210" y="202" text-anchor="middle" font-family="Georgia,serif" font-size="28" fill="#E8C99A" font-weight="300">Est.</text>
+          <text x="210" y="232" text-anchor="middle" font-family="Georgia,serif" font-size="32" fill="#fff">2010</text>
+          <circle cx="210" cy="210" r="72" fill="none" stroke="#C17F47" stroke-width="1.5" stroke-dasharray="4 4"/>
+        </svg>
+      </div>
+
+      <div>
+        <div class="section-label">Our Story</div>
+        <h2 style="color:var(--forest);margin-bottom:1.25rem;">Rooted in Bangladesh's<br>jute heritage</h2>
+        <p style="margin-bottom:1.25rem;">Bangladesh produces over 95% of the world's raw jute — a legacy stretching back centuries. EcoExport BD was founded to bring that heritage to the global B2B market, pairing ancestral weaving skill with modern quality management.</p>
+        <p style="margin-bottom:2rem;">Today we serve importers, wholesalers and brands across Europe, North America and the Asia-Pacific, shipping from our facilities in Dhaka with complete customs documentation and flexible payment terms.</p>
+        <div style="display:flex;gap:3rem;margin-bottom:2rem;">
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:var(--clay);font-weight:500;line-height:1;">500+</div>
+            <div style="font-size:.8rem;color:var(--ink-l);text-transform:uppercase;letter-spacing:.08em;margin-top:.2rem;">SKUs available</div>
+          </div>
+          <div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:var(--clay);font-weight:500;line-height:1;">40+</div>
+            <div style="font-size:.8rem;color:var(--ink-l);text-transform:uppercase;letter-spacing:.08em;margin-top:.2rem;">Export markets</div>
+          </div>
+        </div>
+        <a href="/about/" class="btn btn-primary">Learn About Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section style="background:var(--forest);padding:clamp(4rem,8vw,6rem) 0;position:relative;overflow:hidden;">
+  <!-- subtle woven bg -->
+  <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.05;" xmlns="http://www.w3.org/2000/svg">
+    <defs><pattern id="cta-w" x="0" y="0" width="30" height="30" patternUnits="userSpaceOnUse">
+      <rect x="0" y="4"  width="30" height="2" rx="1" fill="#fff"/>
+      <rect x="0" y="14" width="30" height="2" rx="1" fill="#fff"/>
+      <rect x="0" y="24" width="30" height="2" rx="1" fill="#fff"/>
+      <rect x="4"  y="0" width="2" height="30" rx="1" fill="#fff"/>
+      <rect x="14" y="0" width="2" height="30" rx="1" fill="#fff"/>
+      <rect x="24" y="0" width="2" height="30" rx="1" fill="#fff"/>
+    </pattern></defs>
+    <rect width="100%" height="100%" fill="url(#cta-w)"/>
+  </svg>
+  <div class="container" style="text-align:center;position:relative;">
+    <div class="section-label" style="justify-content:center;color:var(--clay-l);">Ready to source?</div>
+    <h2 style="color:#fff;margin-bottom:1.25rem;font-weight:300;">Start your next order<br><em style="color:var(--clay-l);">with confidence</em></h2>
+    <p style="color:rgba(255,255,255,.65);max-width:520px;margin:0 auto 2.5rem;">Fill in a quick Request for Quotation — we respond within 24 hours with pricing, lead times and samples availability.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="/inquiry/rfq/" class="btn btn-clay">Request for Quotation</a>
+      <a href="https://wa.me/8801234567890" target="_blank" rel="noopener" class="btn btn-wa">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.93 2C6.44 2 2 6.44 2 11.93c0 1.99.58 3.84 1.58 5.4L2 22l4.87-1.56A9.85 9.85 0 0011.93 22C17.42 22 22 17.56 22 12.07 22 6.58 17.42 2 11.93 2z"/></svg>
+        WhatsApp Us
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BLOG PREVIEW ═══ -->
+{% if recent_posts %}
+<section class="section">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem;">
+      <div>
+        <div class="section-label">Insights</div>
+        <h2 style="color:var(--forest);">From our blog</h2>
+      </div>
+      <a href="/blog/" class="btn btn-outline">All Articles →</a>
+    </div>
+    <div class="grid-3">
+      {% for post in recent_posts %}
+      <div class="blog-card">
+        <a href="{{ post.get_absolute_url }}">
+          {% if post.featured_image %}
+            <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="blog-thumb" loading="lazy">
+          {% else %}
+            <div class="blog-thumb-placeholder"></div>
+          {% endif %}
+          <div class="blog-body">
+            <div class="blog-date">{{ post.published_date|date:"F j, Y" }}</div>
+            <div class="blog-title">{{ post.title }}</div>
+            <p class="blog-excerpt">{{ post.excerpt|default:post.content|truncatewords:18 }}</p>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

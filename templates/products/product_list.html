@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Products | Premium Jute & Eco-Friendly Products{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <div class="container">
+    <ol class="breadcrumb-list">
+      <li><a href="/">Home</a><span class="breadcrumb-sep">›</span></li>
+      <li>Products</li>
+    </ol>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<!-- Page header -->
+<div style="background:var(--sand);padding:3.5rem 0 3rem;border-bottom:1px solid var(--sand-d);">
+  <div class="container">
+    <div class="section-label">Our Catalogue</div>
+    <h1 style="color:var(--forest);margin-bottom:.75rem;">Jute Products</h1>
+    <p style="max-width:560px;">Premium-quality, biodegradable jute products sourced and crafted in Bangladesh. Custom branding, flexible MOQ and export-ready documentation.</p>
+  </div>
+</div>
+
+<!-- Filter bar -->
+{% if categories %}
+<div style="border-bottom:1px solid var(--sand-d);background:#fff;position:sticky;top:68px;z-index:10;">
+  <div class="container">
+    <div style="display:flex;gap:.5rem;padding:.85rem 0;overflow-x:auto;white-space:nowrap;">
+      <a href="/products/" class="badge {% if not active_category %}badge-eco{% else %}badge-export{% endif %}" style="padding:.4rem .9rem;font-size:.75rem;cursor:pointer;transition:all .2s;">All</a>
+      {% for cat in categories %}
+      <a href="{{ cat.get_absolute_url }}" class="badge {% if active_category.slug == cat.slug %}badge-eco{% else %}badge-export{% endif %}" style="padding:.4rem .9rem;font-size:.75rem;cursor:pointer;transition:all .2s;">{{ cat.name }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- Products grid -->
+<section class="section">
+  <div class="container">
+    <div class="grid-4">
+      {% for product in products %}
+      <div class="product-card fade-up">
+        <a href="{{ product.get_absolute_url }}">
+          {% if product.main_image %}
+            <img src="{{ product.main_image.url }}" alt="{{ product.name }}" class="product-thumb" loading="lazy">
+          {% else %}
+            <div class="product-thumb-placeholder">
+              <svg width="72" height="72" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="18" y="28" width="44" height="38" rx="5" stroke="#C17F47" stroke-width="1.8"/>
+                <path d="M26 28 C26 19 54 19 54 28" stroke="#C17F47" stroke-width="1.8" fill="none"/>
+                <line x1="18" y1="42" x2="62" y2="42" stroke="#C17F47" stroke-width="1" stroke-dasharray="4 3"/>
+                <line x1="18" y1="54" x2="62" y2="54" stroke="#C17F47" stroke-width="1" stroke-dasharray="4 3"/>
+                <line x1="31" y1="28" x2="31" y2="66" stroke="#C17F47" stroke-width="1" stroke-dasharray="4 3"/>
+                <line x1="49" y1="28" x2="49" y2="66" stroke="#C17F47" stroke-width="1" stroke-dasharray="4 3"/>
+              </svg>
+            </div>
+          {% endif %}
+          <div class="product-body">
+            <div class="product-tag">{{ product.category.name|default:"Jute" }}</div>
+            <div class="product-name">{{ product.name }}</div>
+            <p class="product-desc">{{ product.short_description|truncatewords:14 }}</p>
+            <div class="product-meta">
+              <span class="product-moq">MOQ: <strong>{{ product.moq }}</strong></span>
+              <span class="product-link">Details →</span>
+            </div>
+          </div>
+        </a>
+      </div>
+      {% empty %}
+      <p style="grid-column:1/-1;text-align:center;color:var(--ink-l);padding:4rem 0;">No products found. Please check back soon.</p>
+      {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if is_paginated %}
+    <div style="display:flex;justify-content:center;gap:.5rem;margin-top:3rem;">
+      {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}" class="btn btn-outline" style="padding:.6rem 1.25rem;font-size:.8rem;">← Prev</a>
+      {% endif %}
+      <span style="display:flex;align-items:center;font-size:.875rem;color:var(--ink-l);padding:0 1rem;">
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+      </span>
+      {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}" class="btn btn-outline" style="padding:.6rem 1.25rem;font-size:.8rem;">Next →</a>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Bottom CTA -->
+<div style="background:var(--sand);border-top:1px solid var(--sand-d);padding:3rem 0;">
+  <div class="container" style="text-align:center;">
+    <h3 style="color:var(--forest);margin-bottom:.75rem;">Don't see what you need?</h3>
+    <p style="margin-bottom:1.5rem;max-width:440px;margin-left:auto;margin-right:auto;">We can develop custom products to your specification. Send us a brief and we'll come back with samples and pricing.</p>
+    <a href="/contact/" class="btn btn-primary">Get in Touch</a>
+  </div>
+</div>
+
+{% endblock %}

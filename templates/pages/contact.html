@@ -1,0 +1,226 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Us | EcoExport Bangladesh{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <div class="container">
+    <ol class="breadcrumb-list">
+      <li><a href="/">Home</a><span class="breadcrumb-sep">›</span></li>
+      <li>Contact</li>
+    </ol>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<!-- Page header -->
+<div style="background:var(--sand);padding:3.5rem 0 3rem;border-bottom:1px solid var(--sand-d);">
+  <div class="container">
+    <div class="section-label">Get in Touch</div>
+    <h1 style="color:var(--forest);margin-bottom:.75rem;">Let's talk business</h1>
+    <p style="max-width:500px;">Whether you have a bulk order, a custom project or just want to learn more — our team responds within one business day.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 420px;gap:clamp(2rem,5vw,4.5rem);align-items:start;">
+
+      <!-- Contact form -->
+      <div>
+        <h2 style="color:var(--forest);font-size:1.5rem;margin-bottom:1.75rem;">Send us a message</h2>
+
+        {% if form %}
+        <form method="post" novalidate>
+          {% csrf_token %}
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
+            <div class="form-group">
+              <label class="form-label" for="id_name">Full Name *</label>
+              <input type="text" id="id_name" name="name" class="form-control" placeholder="Jane Smith" value="{{ form.name.value|default:'' }}" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="id_company">Company</label>
+              <input type="text" id="id_company" name="company" class="form-control" placeholder="Acme Retail GmbH" value="{{ form.company.value|default:'' }}">
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
+            <div class="form-group">
+              <label class="form-label" for="id_email">Email Address *</label>
+              <input type="email" id="id_email" name="email" class="form-control" placeholder="jane@company.com" value="{{ form.email.value|default:'' }}" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="id_phone">Phone / WhatsApp</label>
+              <input type="tel" id="id_phone" name="phone" class="form-control" placeholder="+49 30 12345678" value="{{ form.phone.value|default:'' }}">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="id_subject">Subject *</label>
+            <select id="id_subject" name="subject" class="form-control" required>
+              <option value="">Select a topic…</option>
+              <option value="product_inquiry">Product Inquiry</option>
+              <option value="custom_order">Custom / OEM Order</option>
+              <option value="sampling">Sample Request</option>
+              <option value="certification">Certification / Compliance</option>
+              <option value="partnership">Distribution Partnership</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="id_message">Message *</label>
+            <textarea id="id_message" name="message" class="form-control" placeholder="Tell us about your requirements, quantities, target markets or any questions…" rows="5" required>{{ form.message.value|default:'' }}</textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:.9rem;">Send Message</button>
+        </form>
+        {% else %}
+        <!-- Fallback static form if no Django form passed -->
+        <form method="post" novalidate>
+          {% csrf_token %}
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
+            <div class="form-group">
+              <label class="form-label">Full Name *</label>
+              <input type="text" name="name" class="form-control" placeholder="Jane Smith" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Company</label>
+              <input type="text" name="company" class="form-control" placeholder="Acme Retail GmbH">
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;">
+            <div class="form-group">
+              <label class="form-label">Email Address *</label>
+              <input type="email" name="email" class="form-control" placeholder="jane@company.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone / WhatsApp</label>
+              <input type="tel" name="phone" class="form-control" placeholder="+49 30 12345678">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subject *</label>
+            <select name="subject" class="form-control" required>
+              <option value="">Select a topic…</option>
+              <option>Product Inquiry</option>
+              <option>Custom / OEM Order</option>
+              <option>Sample Request</option>
+              <option>Certification / Compliance</option>
+              <option>Distribution Partnership</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message *</label>
+            <textarea name="message" class="form-control" placeholder="Tell us about your requirements…" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:.9rem;">Send Message</button>
+        </form>
+        {% endif %}
+      </div>
+
+      <!-- Contact info sidebar -->
+      <aside style="display:flex;flex-direction:column;gap:1.25rem;">
+
+        <!-- Map SVG placeholder -->
+        <div style="background:var(--sand);border-radius:var(--r-xl);overflow:hidden;border:1px solid var(--sand-d);">
+          <svg viewBox="0 0 420 220" width="100%" xmlns="http://www.w3.org/2000/svg" aria-label="Dhaka, Bangladesh location">
+            <rect width="420" height="220" fill="#E8DCC8"/>
+            <!-- Simplified map grid streets -->
+            <g stroke="#D2C0A0" stroke-width="1" fill="none">
+              <line x1="0" y1="55"  x2="420" y2="55"/>
+              <line x1="0" y1="110" x2="420" y2="110"/>
+              <line x1="0" y1="165" x2="420" y2="165"/>
+              <line x1="70"  y1="0" x2="70"  y2="220"/>
+              <line x1="140" y1="0" x2="140" y2="220"/>
+              <line x1="210" y1="0" x2="210" y2="220"/>
+              <line x1="280" y1="0" x2="280" y2="220"/>
+              <line x1="350" y1="0" x2="350" y2="220"/>
+            </g>
+            <!-- City blocks -->
+            <g fill="#D2C0A0">
+              <rect x="80"  y="15"  width="50" height="32" rx="3"/>
+              <rect x="150" y="15"  width="50" height="32" rx="3"/>
+              <rect x="220" y="15"  width="50" height="32" rx="3"/>
+              <rect x="80"  y="68"  width="50" height="34" rx="3"/>
+              <rect x="150" y="68"  width="50" height="34" rx="3"/>
+              <rect x="220" y="68"  width="50" height="34" rx="3"/>
+              <rect x="80"  y="122" width="50" height="34" rx="3"/>
+              <rect x="220" y="122" width="50" height="34" rx="3"/>
+              <rect x="290" y="68"  width="50" height="34" rx="3"/>
+              <rect x="290" y="122" width="50" height="34" rx="3"/>
+            </g>
+            <!-- Pin -->
+            <circle cx="210" cy="110" r="22" fill="rgba(42,74,62,.2)"/>
+            <circle cx="210" cy="110" r="12" fill="#2A4A3E"/>
+            <circle cx="210" cy="110" r="5"  fill="#E8C99A"/>
+            <!-- Label -->
+            <rect x="145" y="138" width="130" height="26" rx="5" fill="#2A4A3E"/>
+            <text x="210" y="155" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#fff" font-weight="500">Dhaka, Bangladesh</text>
+          </svg>
+        </div>
+
+        <!-- Info cards -->
+        <div style="background:var(--white);border:1px solid var(--sand-d);border-radius:var(--r-lg);padding:1.5rem;display:flex;flex-direction:column;gap:1.25rem;">
+          <div style="display:flex;gap:.85rem;align-items:flex-start;">
+            <div style="width:36px;height:36px;border-radius:var(--r-md);background:var(--forest);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E8C99A" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.22 1.17 2 2 0 012.22 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.08a16 16 0 006 6l.54-.54a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+            </div>
+            <div>
+              <div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-l);margin-bottom:.2rem;">Phone / WhatsApp</div>
+              <a href="tel:+8801234567890" style="font-weight:500;color:var(--forest);font-size:.925rem;">+880 1234 567 890</a>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:.85rem;align-items:flex-start;">
+            <div style="width:36px;height:36px;border-radius:var(--r-md);background:var(--forest);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E8C99A" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-l);margin-bottom:.2rem;">Email</div>
+              <a href="mailto:info@ecoexportbd.com" style="font-weight:500;color:var(--forest);font-size:.925rem;">info@ecoexportbd.com</a>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:.85rem;align-items:flex-start;">
+            <div style="width:36px;height:36px;border-radius:var(--r-md);background:var(--forest);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E8C99A" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-l);margin-bottom:.2rem;">Factory Address</div>
+              <div style="font-size:.9rem;color:var(--ink-m);line-height:1.55;">Dhaka Export Processing Zone<br>Savar, Dhaka 1340<br>Bangladesh</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:.85rem;align-items:flex-start;">
+            <div style="width:36px;height:36px;border-radius:var(--r-md);background:var(--forest);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E8C99A" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div style="font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-l);margin-bottom:.2rem;">Business Hours</div>
+              <div style="font-size:.9rem;color:var(--ink-m);">Sun – Thu: 9:00 AM – 6:00 PM (BST)</div>
+              <div style="font-size:.9rem;color:var(--ink-l);">Fri – Sat: Closed</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WhatsApp CTA -->
+        <a href="https://wa.me/8801234567890" target="_blank" rel="noopener"
+           style="display:flex;align-items:center;gap:1rem;background:#25D366;border-radius:var(--r-lg);padding:1.25rem 1.5rem;text-decoration:none;transition:opacity .22s;"
+           onmouseover="this.style.opacity='.9'" onmouseout="this.style.opacity='1'">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M11.93 2C6.44 2 2 6.44 2 11.93c0 1.99.58 3.84 1.58 5.4L2 22l4.87-1.56A9.85 9.85 0 0011.93 22C17.42 22 22 17.56 22 12.07 22 6.58 17.42 2 11.93 2z"/>
+          </svg>
+          <div>
+            <div style="font-weight:600;color:#fff;font-size:.925rem;">Chat on WhatsApp</div>
+            <div style="font-size:.8rem;color:rgba(255,255,255,.8);">Typically replies within 2 hours</div>
+          </div>
+        </a>
+
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

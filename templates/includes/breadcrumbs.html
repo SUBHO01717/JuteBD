@@ -1,0 +1,16 @@
+{% if breadcrumbs %}
+<div class="breadcrumbs">
+  <div class="container">
+    <ol class="breadcrumb-list">
+      <li><a href="/">Home</a><span class="breadcrumb-sep">›</span></li>
+      {% for crumb in breadcrumbs %}
+        {% if not forloop.last %}
+          <li><a href="{{ crumb.url }}">{{ crumb.label }}</a><span class="breadcrumb-sep">›</span></li>
+        {% else %}
+          <li>{{ crumb.label }}</li>
+        {% endif %}
+      {% endfor %}
+    </ol>
+  </div>
+</div>
+{% endif %}

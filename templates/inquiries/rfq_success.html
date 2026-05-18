@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Quotation Submitted | EcoExport Bangladesh{% endblock %}
+
+{% block content %}
+<div style="min-height:72vh;display:flex;align-items:center;justify-content:center;padding:4rem 1rem;">
+  <div style="text-align:center;max-width:520px;">
+
+    <!-- Success icon SVG -->
+    <div style="width:80px;height:80px;border-radius:50%;background:var(--forest);display:flex;align-items:center;justify-content:center;margin:0 auto 2rem;">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#E8C99A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+    </div>
+
+    <h1 style="color:var(--forest);font-weight:400;margin-bottom:1rem;">Thank you!</h1>
+    <p style="font-size:1.05rem;color:var(--ink-m);line-height:1.75;margin-bottom:.75rem;">Your Request for Quotation has been received. Our export team will review your requirements and get back to you <strong style="color:var(--forest);">within 24 business hours</strong>.</p>
+    <p style="color:var(--ink-l);font-size:.925rem;margin-bottom:2.5rem;">Please check your inbox (and spam folder) for a confirmation email. If you need a faster response, reach us on WhatsApp.</p>
+
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="/" class="btn btn-primary">Back to Home</a>
+      <a href="https://wa.me/8801234567890" target="_blank" rel="noopener" class="btn btn-wa">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.93 2C6.44 2 2 6.44 2 11.93c0 1.99.58 3.84 1.58 5.4L2 22l4.87-1.56A9.85 9.85 0 0011.93 22C17.42 22 22 17.56 22 12.07 22 6.58 17.42 2 11.93 2z"/></svg>
+        Chat with us
+      </a>
+    </div>
+
+    <div style="margin-top:3rem;padding-top:2rem;border-top:1px solid var(--sand-d);">
+      <p style="font-size:.8rem;color:var(--ink-l);">While you wait, explore our product catalogue or read about our sustainability story.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;margin-top:1rem;flex-wrap:wrap;">
+        <a href="/products/" style="font-size:.875rem;color:var(--clay);font-weight:500;">View Products →</a>
+        <a href="/sustainability/" style="font-size:.875rem;color:var(--clay);font-weight:500;">Sustainability →</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

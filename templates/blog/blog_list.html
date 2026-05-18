@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Blog | Sustainable Jute Export Insights{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <div class="container">
+    <ol class="breadcrumb-list">
+      <li><a href="/">Home</a><span class="breadcrumb-sep">›</span></li>
+      <li>Blog</li>
+    </ol>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<!-- Page header -->
+<div style="background:var(--forest);padding:4rem 0 3.5rem;position:relative;overflow:hidden;">
+  <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.06;" xmlns="http://www.w3.org/2000/svg">
+    <defs><pattern id="blog-w" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse">
+      <rect x="0" y="5"  width="32" height="2.5" rx="1" fill="#fff"/>
+      <rect x="0" y="16" width="32" height="2.5" rx="1" fill="#fff"/>
+      <rect x="0" y="27" width="32" height="2.5" rx="1" fill="#fff"/>
+      <rect x="5"  y="0" width="2.5" height="32" rx="1" fill="#fff"/>
+      <rect x="16" y="0" width="2.5" height="32" rx="1" fill="#fff"/>
+      <rect x="27" y="0" width="2.5" height="32" rx="1" fill="#fff"/>
+    </pattern></defs>
+    <rect width="100%" height="100%" fill="url(#blog-w)"/>
+  </svg>
+  <div class="container" style="position:relative;">
+    <div class="section-label" style="color:var(--clay-l);">Insights & News</div>
+    <h1 style="color:#fff;font-weight:300;margin-bottom:.75rem;">From the <em style="color:var(--clay-l);">journal</em></h1>
+    <p style="color:rgba(255,255,255,.6);max-width:480px;">Industry trends, export guides, sustainability insights and stories from Bangladesh's jute craft community.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+
+    <!-- Featured post (first one bigger) -->
+    {% if posts %}
+    {% with posts|first as featured %}
+    <div class="blog-card fade-up" style="display:grid;grid-template-columns:1fr 1fr;gap:0;margin-bottom:3rem;border-radius:var(--r-xl);overflow:hidden;">
+      <a href="{{ featured.get_absolute_url }}" style="display:block;">
+        {% if featured.featured_image %}
+          <img src="{{ featured.featured_image.url }}" alt="{{ featured.title }}"
+               style="width:100%;height:100%;min-height:320px;object-fit:cover;display:block;">
+        {% else %}
+          <div style="width:100%;min-height:320px;background:var(--sand);display:flex;align-items:center;justify-content:center;">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+              <rect x="10" y="10" width="60" height="60" rx="6" stroke="#C17F47" stroke-width="1.5"/>
+              <line x1="10" y1="28" x2="70" y2="28" stroke="#C17F47" stroke-width="1" stroke-dasharray="4 3"/>
+              <rect x="20" y="38" width="40" height="4" rx="2" fill="#C17F47" opacity=".4"/>
+              <rect x="20" y="48" width="30" height="4" rx="2" fill="#C17F47" opacity=".25"/>
+              <rect x="20" y="58" width="35" height="4" rx="2" fill="#C17F47" opacity=".2"/>
+            </svg>
+          </div>
+        {% endif %}
+      </a>
+      <div style="padding:2.5rem 2.25rem;display:flex;flex-direction:column;justify-content:center;background:#fff;">
+        <span class="badge badge-eco" style="margin-bottom:1rem;align-self:flex-start;">Featured</span>
+        <div class="blog-date" style="margin-bottom:.5rem;">{{ featured.published_date|date:"F j, Y" }}</div>
+        <a href="{{ featured.get_absolute_url }}">
+          <h2 style="font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:var(--forest);line-height:1.25;margin-bottom:1rem;">{{ featured.title }}</h2>
+        </a>
+        <p style="color:var(--ink-l);font-size:.925rem;line-height:1.75;margin-bottom:1.5rem;">{{ featured.excerpt|default:featured.content|truncatewords:30 }}</p>
+        <a href="{{ featured.get_absolute_url }}" class="btn btn-primary" style="align-self:flex-start;">Read Article →</a>
+      </div>
+    </div>
+    {% endwith %}
+
+    <!-- Remaining posts grid -->
+    <div class="grid-3">
+      {% for post in posts|slice:"1:" %}
+      <div class="blog-card fade-up delay-{{ forloop.counter }}">
+        <a href="{{ post.get_absolute_url }}">
+          {% if post.featured_image %}
+            <img src="{{ post.featured_image.url }}" alt="{{ post.title }}" class="blog-thumb" loading="lazy">
+          {% else %}
+            <div class="blog-thumb-placeholder" style="background:var(--sand);display:flex;align-items:center;justify-content:center;">
+              <svg width="52" height="52" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <rect x="10" y="10" width="60" height="60" rx="6" stroke="#C17F47" stroke-width="1.5"/>
+                <line x1="10" y1="28" x2="70" y2="28" stroke="#C17F47" stroke-width="1" stroke-dasharray="4 3"/>
+                <rect x="20" y="38" width="40" height="3" rx="1.5" fill="#C17F47" opacity=".35"/>
+                <rect x="20" y="47" width="28" height="3" rx="1.5" fill="#C17F47" opacity=".22"/>
+              </svg>
+            </div>
+          {% endif %}
+          <div class="blog-body">
+            <div class="blog-date">{{ post.published_date|date:"F j, Y" }}</div>
+            <div class="blog-title">{{ post.title }}</div>
+            <p class="blog-excerpt">{{ post.excerpt|default:post.content|truncatewords:20 }}</p>
+            <div style="margin-top:1.25rem;font-size:.8rem;font-weight:500;color:var(--clay);display:flex;align-items:center;gap:.3rem;">
+              Read more →
+            </div>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% else %}
+    <div style="text-align:center;padding:5rem 0;color:var(--ink-l);">
+      <p>No articles published yet. Check back soon.</p>
+    </div>
+    {% endif %}
+
+    <!-- Pagination -->
+    {% if is_paginated %}
+    <div style="display:flex;justify-content:center;gap:.5rem;margin-top:3.5rem;">
+      {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}" class="btn btn-outline" style="padding:.6rem 1.25rem;font-size:.8rem;">← Prev</a>
+      {% endif %}
+      <span style="display:flex;align-items:center;font-size:.875rem;color:var(--ink-l);padding:0 1rem;">
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+      </span>
+      {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}" class="btn btn-outline" style="padding:.6rem 1.25rem;font-size:.8rem;">Next →</a>
+      {% endif %}
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+{% endblock %}
